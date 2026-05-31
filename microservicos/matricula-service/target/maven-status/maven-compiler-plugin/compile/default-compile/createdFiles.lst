@@ -1,0 +1,7 @@
+com\exemplo\matriculaservice\service\MatriculaService.class
+com\exemplo\matriculaservice\config\MatriculaDataLoader.class
+com\exemplo\matriculaservice\model\MatriculaDetalhadaDTO.class
+com\exemplo\matriculaservice\repository\MatriculaRepository.class
+com\exemplo\matriculaservice\controller\MatriculaController.class
+com\exemplo\matriculaservice\model\Matricula.class
+com\exemplo\matriculaservice\MatriculaServiceApplication.class

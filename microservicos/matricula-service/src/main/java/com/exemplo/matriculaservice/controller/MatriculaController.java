@@ -1,6 +1,7 @@
 package com.exemplo.matriculaservice.controller;
 
 import com.exemplo.matriculaservice.model.Matricula;
+import com.exemplo.matriculaservice.model.MatriculaDetalhadaDTO;
 import com.exemplo.matriculaservice.service.MatriculaService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -9,19 +10,9 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 /**
- * Controller REST do microserviço de Matrículas.
+ * Controller REST do microservico de Matriculas.
  *
  * Base URL: http://localhost:8081/api/matriculas
- *
- * Endpoints disponíveis:
- *   GET    /api/matriculas              ? lista todas
- *   GET    /api/matriculas/{id}         ? busca por ID
- *   GET    /api/matriculas/pessoa/{id}  ? lista por pessoa
- *   GET    /api/matriculas/curso/{id}   ? lista por curso
- *   POST   /api/matriculas              ? cria nova
- *   PUT    /api/matriculas/{id}         ? atualiza
- *   PATCH  /api/matriculas/{id}/desativar ? desativa (soft delete)
- *   DELETE /api/matriculas/{id}         ? remove permanentemente
  */
 @RestController
 @RequestMapping("/api/matriculas")
@@ -32,6 +23,12 @@ public class MatriculaController {
 
     public MatriculaController(MatriculaService service) {
         this.service = service;
+    }
+
+    //** NOVO: Faz a ponte para buscar dados detalhados via HTTP *//
+    @GetMapping("/{id}/detalhada")
+    public ResponseEntity<MatriculaDetalhadaDTO> buscarDetalhada(@PathVariable Long id) {
+        return ResponseEntity.ok(service.buscarDetalhada(id));
     }
 
     @GetMapping
