@@ -1,18 +1,17 @@
+version: '3.8'
+
 services:
-  # Backend - Spring Boot
+  # O Gateway (A portaria única do sistema)
   app:
     build:
-      context: ./backend
+      context: ./microservicos/gateway-service
     container_name: crud-springboot
     ports:
       - "8080:8080"
-    environment:
-      - SPRING_DATA_MONGODB_URI=mongodb+srv://usuariodobanco:senha@cluster0.datgvgs.mongodb.net/nomedobanco?retryWrites=true&w=majority
-
     networks:
       - app-network
 
-  # Frontend - Angular com Nginx configurado para redirecionar /api para o backend
+  # O Frontend (Interface Angular)
   frontend:
     build:
       context: ./frontend

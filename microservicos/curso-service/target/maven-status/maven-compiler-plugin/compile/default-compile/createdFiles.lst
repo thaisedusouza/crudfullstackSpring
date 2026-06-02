@@ -1,0 +1,6 @@
+com\exemplo\cursoservice\repository\CursoRepository.class
+com\exemplo\cursoservice\service\CursoService.class
+com\exemplo\cursoservice\controller\CursoController.class
+com\exemplo\cursoservice\model\Curso.class
+com\exemplo\cursoservice\config\CursoDataLoader.class
+com\exemplo\cursoservice\CursoServiceApplication.class

@@ -1,0 +1,5 @@
+com\exemplo\gatewayservice\GlobalErrorHandler.class
+com\exemplo\gatewayservice\GatewayApplication.class
+com\exemplo\gatewayservice\controller\GatewayController.class
+com\exemplo\gatewayservice\ErroResponseDTO.class
+com\exemplo\gatewayservice\controller\MatriculaDetalhadaDTO.class
