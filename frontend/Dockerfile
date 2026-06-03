@@ -1,21 +1,20 @@
-# Etapa 1: build do Angular
-FROM node:18 as build-stage
+# Etapa 1: Construir a aplicação Angular
+FROM node:18 AS build-stage
 WORKDIR /app
 
-# Copia os arquivos de dependência primeiro
+# Copia os arquivos de configuração de dependências
 COPY package*.json ./
 
-# Instala dependências e Angular CLI
+# Instala as dependências locais do projeto
 RUN npm install --legacy-peer-deps
-RUN npm install -g @angular/cli
 
-# Copia o restante do código
+# Copia o restante do código do frontend
 COPY . .
 
-# Compila o projeto Angular
-RUN ng build --configuration production
+# Compila o projeto para produção
+RUN npx ng build --configuration production
 
-# Etapa 2: nginx para servir os arquivos Angular compilados
+# Etapa 2: Nginx para servir os arquivos compilados
 FROM nginx:alpine
 COPY --from=build-stage /app/dist/* /usr/share/nginx/html/
 COPY nginx.conf /etc/nginx/conf.d/default.conf
