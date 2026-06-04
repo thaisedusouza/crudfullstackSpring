@@ -1,0 +1,8 @@
+<div *ngIf="loading">Carregando matrículas...</div>
+<div *ngIf="error">{{ error }}</div>
+
+<ul *ngIf="!loading && !error">
+  <li *ngFor="let m of matriculas">
+    <strong>{{ m.pessoaNome }}</strong> está matriculado(a) no curso de <strong>{{ m.cursoNome }}</strong>
+  </li>
+</ul>

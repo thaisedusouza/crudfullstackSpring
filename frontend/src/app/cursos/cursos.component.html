@@ -1,0 +1,5 @@
+<div *ngIf="loading">Carregando cursos...</div>
+<div *ngIf="error">{{ error }}</div>
+<ul *ngIf="!loading && !error">
+  <li *ngFor="let c of cursos">{{ c.nome }} ({{ c.cargaHoraria }}h)</li>
+</ul>
